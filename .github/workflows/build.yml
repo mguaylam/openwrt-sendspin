@@ -102,13 +102,13 @@ jobs:
           sparse-checkout-cone-mode: false
 
       # As openwrt/packages does: docker/setup-qemu-action's binfmt image has
-      # no 32-bit MIPS emulation, Ubuntu's qemu-user-static does.
+      # no 32-bit MIPS emulation, Ubuntu's qemu-user-binfmt does.
       - name: Register QEMU
         if: matrix.rootfs
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static binfmt-support
-          sudo update-binfmts --import
+          sudo apt-get install -y qemu-user-binfmt
+          sudo systemctl restart systemd-binfmt
 
       - name: Runtime test in an OpenWrt container
         if: matrix.rootfs
