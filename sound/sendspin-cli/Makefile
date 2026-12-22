@@ -11,7 +11,7 @@ PKG_SOURCE_URL:=https://codeload.github.com/Sendspin/sendspin-cpp-cli/tar.gz/v$(
 PKG_HASH:=02faa2f89d9b9d409f3c6ab4e974305d79da7a073b5be0dc59f87d485f5d70be
 PKG_BUILD_DIR:=$(BUILD_DIR)/sendspin-cpp-cli-$(PKG_VERSION)
 
-PKG_MAINTAINER:=Michaël Guay-Lambert <mguaylam.dev@gmail.com>
+PKG_MAINTAINER:=Michaël Guay-Lambert <michael.dev@guay-lambert.com>
 PKG_LICENSE:=Apache-2.0 BSD-3-Clause MIT
 # The bundled dependencies land under openwrt-deps/ in Build/Prepare below.
 PKG_LICENSE_FILES:=LICENSE \
