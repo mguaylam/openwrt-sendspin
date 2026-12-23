@@ -103,15 +103,17 @@ start_player() {
 	[ -n "$audio_format" ] && procd_append_param command --audio-format "$audio_format"
 	[ "$allow_unpaired" = 1 ] && procd_append_param command --allow-unpaired
 
-	# One data table for both, since each would otherwise add its own
+	[ -n "$server" ] && procd_append_param command --server "$server"
+
+	# One data table for both. procd_add_mdns would open a second one inside
+	# it, where umdns does not look, so its table is written out here.
 	procd_open_data
 	[ -n "$missing_input" ] && json_add_string input_missing "$missing_input"
-
 	# The player is built without mDNS; umdns announces it instead
-	if [ -n "$server" ]; then
-		procd_append_param command --server "$server"
-	elif [ "$mdns" = 1 ]; then
-		procd_add_mdns "sendspin" "tcp" "$port" "path=/sendspin" "name=$name"
+	if [ -z "$server" ] && [ "$mdns" = 1 ]; then
+		json_add_object mdns
+		procd_add_mdns_service "sendspin" "tcp" "$port" "path=/sendspin" "name=$name"
+		json_close_object
 	fi
 	procd_close_data
 
