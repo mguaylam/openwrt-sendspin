@@ -126,7 +126,15 @@ without a clock cannot be captured in real time.
 
 Tracked here as [#2](https://github.com/mguaylam/openwrt-sendspin/issues/2).
 
-**Once noise-c is fixed and sendspin-cpp picks it up:** drop `@!BIG_ENDIAN` from `DEPENDS`, and `ath79`,
+**Fixed upstream on 2026-12-21**, in
+[noise-c#49](https://github.com/esphome-libs/noise-c/pull/49), released the
+same day in noise-c v0.1.32.
+[sendspin-cpp#336](https://github.com/Sendspin/sendspin-cpp/pull/336) moves the
+host build to it, but is not in a release: v0.10.0, which sendspin-cli 1.0.1
+pins, still builds noise-c v0.1.13.
+
+**Once a sendspin-cli release picks it up:** repeat the check above, then drop
+`@!BIG_ENDIAN` from `DEPENDS`, and `ath79`,
 `lantiq`, `realtek`, `mpc85xx`, `octeon` and `bmips` become available in one
 line. The `ath79` runtime test comes back with them.
 
@@ -156,9 +164,8 @@ the package is no longer built. That test returns with blocker 1.
 
 The player attenuates in software, so every dB of volume reduction costs
 resolution on a 16-bit output. A USB DAC with a hardware mixer — which is
-common — could do it losslessly, but driving one is upstream roadmap item 15
-(`-V`, `snd_mixer_*`), not implemented in 0.4.0. A `mixer` UCI option here
-depends on it.
+common — can do it losslessly. sendspin-cli drives one since 1.0.0, with
+`--alsa-mixer <card:control>`; a `mixer` UCI option here has yet to expose it.
 
 ### 5. Encrypted transport — done in 0.4.0
 
@@ -209,7 +216,7 @@ Two points that looked like findings and are not:
 
 - **`test-version.sh` is not needed.** The generic check runs the binary with
   `--version` and expects `PKG_VERSION` in the output; `sendspin-cli
-  --version` prints `sendspin-cli 0.4.0`.
+  --version` prints `sendspin-cli 1.0.1`.
 - **`codeload.github.com` is correct here, not a missing `@GITHUB`.** That
   macro resolves to `https://raw.githubusercontent.com` in
   `scripts/projectsmirrors.json`, which serves individual files and cannot

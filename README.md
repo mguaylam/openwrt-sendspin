@@ -18,7 +18,7 @@ feed is where it is developed and tested until it lands there.
 
 | | |
 |---|---|
-| `sound/sendspin-cli` package (0.4.0) | written |
+| `sound/sendspin-cli` package (1.0.1) | written |
 | Build with the OpenWrt SDK | verified for `ramips/mt7621` on 25.12.5; other targets through CI |
 | Install and service on a router | verified on the DIR-3040 |
 | Playback from Music Assistant, multi-room | verified on the DIR-3040 |
@@ -46,7 +46,7 @@ Measured on this setup while playing from Music Assistant:
 | CPU | 6.3 % of one of the four threads, decoding and software volume included |
 | Memory | 5 MiB resident |
 | Underruns | none over 49 hours of continuous playback |
-| Package | 373 KiB, 865 KiB installed (0.4.0); 1.45 MiB of flash with `libopus`, `libstdcpp6` and `umdns`, measured on 0.3.0, whose package was 246 KiB |
+| Package | 443 KiB, 1000 KiB installed (1.0.1); 1.45 MiB of flash with `libopus`, `libstdcpp6` and `umdns`, measured on 0.3.0, whose package was 246 KiB |
 
 Reports from other hardware are welcome; please include the output of
 `cat /proc/asound/card*/stream*`.
@@ -242,8 +242,11 @@ service umdns reload
   | `write_samples()`, FLAC sample packing | [micro-flac#36](https://github.com/esphome-libs/micro-flac/issues/36), fixed in v0.3.0 | FLAC 16 and 24-bit decode a test tone exactly as x86_64 does |
   | `opus_decode()`, Opus output buffer | [sendspin-cpp#132](https://github.com/Sendspin/sendspin-cpp/issues/132), fixed in v0.9.4 | Opus decodes the test tone as x86_64 does |
 
-  So the guard comes off once noise-c is fixed and sendspin-cpp picks the fix
-  up. Little-endian targets are not affected. Tracked in
+  noise-c 0.1.32, released on 2026-12-21, carries the fix
+  ([noise-c#49](https://github.com/esphome-libs/noise-c/pull/49)), and
+  sendspin-cpp has moved to it since v0.10.0, but not in a release yet. The
+  guard comes off once a sendspin-cli release pins it and the checks above
+  pass on it. Little-endian targets are not affected. Tracked in
   [#2](https://github.com/mguaylam/openwrt-sendspin/issues/2).
 - **First connection after a new identity.** After an upgrade from 0.3.0, or
   once the state file is deleted, the player starts with a new identity.
